@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sastrería Elegante - Trajes y prendas a medida. Envía tu pedido directamente por WhatsApp al 63346443">
+    <title>Sastrería Elegante | Tu Estilo a Medida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500&amp;display=swap');
+        
+        :root {
+            --tw-color-primary: #1e2937;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(30, 41, 55, 0.85), rgba(30, 41, 55, 0.85)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #f59e0b;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 25px 25px 0 -10px rgb(245 158 11);
+        }
+        
+        .whatsapp-float {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans">
+
+    <!-- NAVBAR -->
+    <nav class="bg-slate-950 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-amber-400 rounded-full flex items-center justify-center text-slate-950 text-2xl">
+                    👔
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight" style="font-family: 'Playfair Display', serif;">Sastrería Elegante</h1>
+                    <p class="text-xs text-amber-400 -mt-1">Tu estilo a medida</p>
+                </div>
+            </div>
+
+            <!-- Menú Desktop -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#galeria" class="nav-link">Galería</a>
+                <a href="#pedido" class="nav-link">Haz tu Pedido</a>
+            </div>
+
+            <!-- WhatsApp directo en navbar -->
+            <a href="https://wa.me/63346443?text=Hola%20Sastrer%C3%ADa%20Elegante%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n" 
+               target="_blank"
+               class="hidden md:flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-2.5 rounded-full font-semibold text-sm">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>WhatsApp 63346443</span>
+            </a>
+
+            <!-- Botón menú móvil -->
+            <button onclick="toggleMenu()" class="md:hidden text-3xl">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-6 py-6">
+            <div class="flex flex-col gap-4 text-lg">
+                <a href="#inicio" onclick="toggleMenu()" class="py-2">Inicio</a>
+                <a href="#nosotros" onclick="toggleMenu()" class="py-2">Nosotros</a>
+                <a href="#servicios" onclick="toggleMenu()" class="py-2">Servicios</a>
+                <a href="#galeria" onclick="toggleMenu()" class="py-2">Galería</a>
+                <a href="#pedido" onclick="toggleMenu()" class="py-2">Haz tu Pedido</a>
+                <a href="https://wa.me/63346443?text=Hola%20Sastrer%C3%ADa%20Elegante%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n" 
+                   target="_blank"
+                   class="flex items-center justify-center gap-3 bg-green-500 text-white py-4 rounded-2xl font-bold text-lg mt-4">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                    Enviar mensaje al 63346443
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero-bg h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-6 text-center md:text-left">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-amber-400 text-sm font-semibold px-6 py-2 rounded-full mb-6">
+                    <i class="fa-solid fa-star"></i>
+                    Desde 2018 • Más de 1.200 clientes felices
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-none mb-6" style="font-family: 'Playfair Display', serif;">
+                    TRAJES Y PRENDAS<br><span class="text-amber-400">A TU MEDIDA</span>
+                </h1>
+                
+                <p class="text-2xl md:text-3xl text-slate-300 mb-10">
+                    Calidad artesanal, corte perfecto y atención personalizada.
+                </p>
+                
+                <div class="flex flex-col md:flex-row gap-4 justify-center md:justify-start">
+                    <!-- Botón principal del pedido (el que pediste) -->
+                    <button onclick="scrollToPedido()" 
+                            class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xl px-10 py-6 rounded-3xl flex items-center justify-center gap-4 shadow-2xl shadow-amber-400/30">
+                        <i class="fa-brands fa-whatsapp text-3xl"></i>
+                        <div class="text-left leading-none">
+                            <span class="block text-base font-normal">Enviar pedido directo</span>
+                            <span class="text-2xl">al 63346443</span>
+                        </div>
+                    </button>
+                    
+                    <a href="#servicios" 
+                       class="border border-slate-300 hover:border-slate-100 font-semibold text-lg px-10 py-6 rounded-3xl flex items-center justify-center gap-3">
+                        Ver nuestros servicios
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex items-center justify-center md:justify-start gap-8 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-check-circle text-green-400"></i>
+                        <p>Entrega en 7-10 días</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-check-circle text-green-400"></i>
+                        <p>Garantía de ajuste perfecto</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-check-circle text-green-400"></i>
+                        <p>Pago contra entrega</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Flotante WhatsApp -->
+        <a href="https://wa.me/63346443?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Sastrer%C3%ADa%20Elegante" 
+           target="_blank"
+           class="whatsapp-float fixed bottom-8 right-8 bg-green-500 text-white w-16 h-16 rounded-3xl flex items-center justify-center text-4xl shadow-2xl shadow-green-500/50 z-50 md:hidden">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="py-24 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="uppercase text-amber-400 text-sm font-bold tracking-widest mb-3">Desde 2018</div>
+                    <h2 class="text-5xl font-bold leading-tight" style="font-family: 'Playfair Display', serif;">
+                        Artesanía y precisión en cada puntada
+                    </h2>
+                    <p class="mt-8 text-lg text-slate-400">
+                        En <strong>Sastrería Elegante</strong> transformamos tu visión en prendas únicas. 
+                        Contamos con sastres expertos que utilizan las mejores telas y técnicas tradicionales 
+                        combinadas con los últimos diseños de moda.
+                    </p>
+                    <div class="mt-12 grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-4xl font-bold text-amber-400">2,400+</div>
+                            <div class="text-sm uppercase">Prendas creadas</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-amber-400">98%</div>
+                            <div class="text-sm uppercase">Clientes repetidos</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-amber-400">15</div>
+                            <div class="text-sm uppercase">Países de telas</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="bg-slate-800 rounded-3xl p-2">
+                        <img src="https://picsum.photos/id/1005/800/800" 
+                             alt="Sastre trabajando"
+                             class="rounded-3xl w-full aspect-square object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white text-slate-950 p-6 rounded-3xl shadow-xl">
+                        <i class="fa-solid fa-quote-left text-4xl text-amber-400"></i>
+                        <p class="italic mt-3">"El mejor traje que he tenido en mi vida. ¡Recomendado 100%!"</p>
+                        <div class="mt-6 flex items-center gap-3">
+                            <div class="w-9 h-9 bg-slate-200 rounded-2xl"></div>
+                            <div>
+                                <div class="font-semibold">Carlos Mendoza</div>
+                                <div class="text-xs">Gerente General - La Paz</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="px-6 py-2 bg-amber-100 text-slate-950 rounded-full text-sm font-bold">NUESTROS SERVICIOS</span>
+                <h2 class="text-5xl font-bold mt-4" style="font-family: 'Playfair Display', serif;">¿Qué podemos crear para ti?</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="card-hover bg-slate-900 rounded-3xl p-8 border border-slate-800">
+                    <div class="text-6xl mb-6">🧥</div>
+                    <h3 class="text-3xl font-semibold mb-3">Trajes a medida</h3>
+                    <p class="text-slate-400">Trajes completos, sacos, pantalones y chalecos hechos exclusivamente para tu cuerpo y estilo.</p>
+                    <ul class="mt-8 space-y-3 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> 100% personalizado</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Telas italianas y peruanas</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Pruebas incluidas</li>
+                    </ul>
+                </div>
+                
+                <!-- Servicio 2 -->
+                <div class="card-hover bg-slate-900 rounded-3xl p-8 border border-slate-800">
+                    <div class="text-6xl mb-6">👔</div>
+                    <h3 class="text-3xl font-semibold mb-3">Camisas y polos</h3>
+                    <p class="text-slate-400">Camisas oxford, formales, casuales y polos con tu inicial bordada o detalles únicos.</p>
+                    <ul class="mt-8 space-y-3 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Corte slim o regular</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Cuellos y puños a elección</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Entrega rápida</li>
+                    </ul>
+                </div>
+                
+                <!-- Servicio 3 -->
+                <div class="card-hover bg-slate-900 rounded-3xl p-8 border border-slate-800">
+                    <div class="text-6xl mb-6">🧥</div>
+                    <h3 class="text-3xl font-semibold mb-3">Arreglos y modificaciones</h3>
+                    <p class="text-slate-400">Ajustes profesionales: acortar, ensanchar, arreglar cierres, parches y más.</p>
+                    <ul class="mt-8 space-y-3 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Servicio exprés (24h)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Ropa formal y casual</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Precios accesibles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria" class="py-24 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-12" style="font-family: 'Playfair Display', serif;">Trabajos realizados</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="aspect-square rounded-3xl overflow-hidden">
+                    <img src="https://picsum.photos/id/1005/600/600" alt="Traje gris" class="w-full h-full object-cover hover:scale-110">
+                </div>
+                <div class="aspect-square rounded-3xl overflow-hidden">
+                    <img src="https://picsum.photos/id/1011/600/600" alt="Camisa blanca" class="w-full h-full object-cover hover:scale-110">
+                </div>
+                <div class="aspect-square rounded-3xl overflow-hidden">
+                    <img src="https://picsum.photos/id/106/600/600" alt="Traje azul" class="w-full h-full object-cover hover:scale-110">
+                </div>
+                <div class="aspect-square rounded-3xl overflow-hidden">
+                    <img src="https://picsum.photos/id/201/600/600" alt="Chaleco" class="w-full h-full object-cover hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PEDIDO DIRECTO (LA MÁS IMPORTANTE) -->
+    <section id="pedido" class="py-24 bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <i class="fa-brands fa-whatsapp text-7xl mb-4"></i>
+                <h2 class="text-5xl font-bold" style="font-family: 'Playfair Display', serif;">Envía tu pedido directamente</h2>
+                <p class="text-2xl mt-4">Al número <strong class="font-mono text-4xl">63346443</strong></p>
+                <p class="text-slate-800 mt-2">Llena los datos y tu pedido llegará al instante por WhatsApp</p>
+            </div>
+
+            <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-10 shadow-2xl">
+                <form id="formPedido" onsubmit="enviarPedido(event)">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Nombre -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Tu nombre</label>
+                            <input type="text" id="nombre" 
+                                   class="w-full px-6 py-4 rounded-2xl border border-slate-300 focus:border-slate-900 outline-none text-lg"
+                                   placeholder="Ej. Juan Pérez" required>
+                        </div>
+                        
+                        <!-- Tipo de prenda -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Tipo de prenda o servicio</label>
+                            <select id="tipo" 
+                                    class="w-full px-6 py-4 rounded-2xl border border-slate-300 focus:border-slate-900 outline-none text-lg bg-white">
+                                <option value="Traje completo a medida">Traje completo a medida</option>
+                                <option value="Saco / Blazer">Saco / Blazer</option>
+                                <option value="Pantalón a medida">Pantalón a medida</option>
+                                <option value="Camisa formal">Camisa formal</option>
+                                <option value="Arreglo de ropa">Arreglo de ropa (acortar, ensanchar, etc.)</option>
+                                <option value="Chaleco">Chaleco</option>
+                                <option value="Otro">Otro (especificar abajo)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Descripción -->
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold mb-2">Descripción de tu pedido</label>
+                            <textarea id="descripcion" rows="4"
+                                      class="w-full px-6 py-4 rounded-3xl border border-slate-300 focus:border-slate-900 outline-none text-lg resize-y"
+                                      placeholder="Ej: Traje negro slim fit, talla 42, tela de lana fría, con 2 botones... Incluye medidas o fotos si tienes."></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Botón ENVIAR PEDIDO -->
+                    <button type="submit"
+                            class="mt-10 w-full bg-slate-950 hover:bg-slate-900 text-white text-2xl font-bold py-7 rounded-3xl flex items-center justify-center gap-4 shadow-xl">
+                        <i class="fa-brands fa-whatsapp text-4xl"></i>
+                        ENVIAR PEDIDO POR WHATSAPP AL 63346443
+                    </button>
+                    
+                    <p class="text-center text-xs text-slate-500 mt-6">
+                        Se abrirá WhatsApp con tu mensaje pre-llenado. Puedes editarlo antes de enviar.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center text-4xl font-bold mb-12">Lo que dicen nuestros clientes</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-900 p-8 rounded-3xl">
+                    <p class="italic">"El traje me quedó perfecto en la primera prueba. Excelente atención y calidad superior."</p>
+                    <div class="flex items-center gap-4 mt-8">
+                        <div class="w-12 h-12 bg-slate-700 rounded-2xl"></div>
+                        <div>
+                            <strong>Dr. Roberto Lima</strong><br>
+                            <span class="text-amber-400 text-sm">La Paz • Marzo 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-8 rounded-3xl">
+                    <p class="italic">"Arreglaron mi pantalón favorito en menos de 24 horas. Precio justo y servicio impecable."</p>
+                    <div class="flex items-center gap-4 mt-8">
+                        <div class="w-12 h-12 bg-slate-700 rounded-2xl"></div>
+                        <div>
+                            <strong>Ana Morales</strong><br>
+                            <span class="text-amber-400 text-sm">Cochabamba • Febrero 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-8 rounded-3xl">
+                    <p class="italic">"Mi camisa personalizada con mis iniciales bordadas es una obra de arte. ¡Gracias!"</p>
+                    <div class="flex items-center gap-4 mt-8">
+                        <div class="w-12 h-12 bg-slate-700 rounded-2xl"></div>
+                        <div>
+                            <strong>Miguel Torres</strong><br>
+                            <span class="text-amber-400 text-sm">Santa Cruz • Enero 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-amber-400 rounded-2xl flex items-center justify-center text-slate-950 text-2xl">👔</div>
+                    <div class="text-2xl font-bold" style="font-family: 'Playfair Display', serif;">Sastrería Elegante</div>
+                </div>
+                
+                <div class="text-center md:text-left">
+                    <p class="text-slate-400">📍 Calle Comercio #456, Zona Central • Ciudad</p>
+                    <p class="text-slate-400">📞 <a href="tel:63346443" class="hover:text-amber-400">63346443</a></p>
+                </div>
+                
+                <div class="flex gap-6 text-3xl">
+                    <a href="https://wa.me/63346443" target="_blank" class="hover:text-green-500"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-blue-400"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-blue-400"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+                
+                <div class="text-xs text-slate-500 text-center md:text-right">
+                    © 2026 Sastrería Elegante<br>
+                    Todos los derechos reservados
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar Tailwind
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {},
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme: {
+                    extend: {},
+                },
+            }
+        }
+        
+        // Configuración del tema
+        document.documentElement.setAttribute('data-tailwind-config', JSON.stringify(initializeTailwind()))
+        
+        // Función para abrir el menú móvil
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu')
+            const icon = document.getElementById('menu-icon')
+            if (menu.classList.contains('hidden')) {
+                menu.style.display = 'block'
+                icon.classList.replace('fa-bars', 'fa-xmark')
+            } else {
+                menu.style.display = 'none'
+                icon.classList.replace('fa-xmark', 'fa-bars')
+            }
+        }
+        
+        // Scroll suave al formulario de pedido
+        function scrollToPedido() {
+            document.getElementById('pedido').scrollIntoView({ behavior: 'smooth' })
+        }
+        
+        // FUNCIÓN PRINCIPAL: Enviar pedido por WhatsApp
+        function enviarPedido(e) {
+            e.preventDefault()
+            
+            const nombre = document.getElementById('nombre').value.trim()
+            const tipo = document.getElementById('tipo').value
+            const descripcion = document.getElementById('descripcion').value.trim()
+            
+            // Mensaje que se enviará por WhatsApp
+            let mensaje = `¡Hola Sastrería Elegante! 👋\n\n`
+            mensaje += `Soy *${nombre || 'Cliente'}* y quiero hacer el siguiente pedido:\n\n`
+            mensaje += `🧥 *Tipo de prenda:* ${tipo}\n`
+            if (descripcion) mensaje += `📝 *Descripción:* ${descripcion}\n`
+            mensaje += `\n✅ Por favor confirma disponibilidad y precio.\n`
+            mensaje += `¡Muchas gracias!`
+            
+            // Número exacto que proporcionaste (puedes agregar prefijo de país si es necesario: 59163346443)
+            const numero = "63346443"
+            
+            // Crear enlace de WhatsApp
+            const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`
+            
+            // Abrir WhatsApp en nueva pestaña
+            window.open(url, '_blank')
+            
+            // Feedback visual
+            const btn = e.target.querySelector('button')
+            const originalText = btn.innerHTML
+            btn.innerHTML = `
+                <i class="fa-solid fa-check text-3xl"></i>
+                <span class="ml-4">¡PEDIDO ENVIADO!</span>
+            `
+            btn.classList.add('!bg-green-500')
+            
+            // Resetear formulario después de 3 segundos
+            setTimeout(() => {
+                btn.innerHTML = originalText
+                btn.classList.remove('!bg-green-500')
+                e.target.reset()
+            }, 3000)
+            
+            console.log('%c✅ Pedido enviado a WhatsApp 63346443', 'color:#10b981; font-weight:bold')
+        }
+        
+        // Mensaje de bienvenida en consola
+        console.log('%c🎉 Página de Sastrería Elegante lista! Botón de pedido al 63346443 funcionando perfectamente.', 'background:#f59e0b;color:#1e2937;font-size:12px;padding:2px 6px;border-radius:2px')
+    </script>
+</body>
+</html>
